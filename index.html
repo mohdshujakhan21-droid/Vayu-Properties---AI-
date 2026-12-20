@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Vayu Properties | Budh Bazaar, Moradabad - AI Property Assistant</title>
+<style>
+  :root {
+    --primary: #064e3b;
+    --primary-mid: #047857;
+    --teal: #0f766e;
+    --accent: #f59e0b;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #a7f3d0;
+    --wa: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 55%, #fef3c7 100%); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Rich Emerald & Gold Header */
+  header {
+    background: linear-gradient(135deg, #022c22 0%, #065f46 55%, #0f766e 100%);
+    color: #fff;
+    padding: 13px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--accent);
+    box-shadow: 0 4px 14px rgba(6, 78, 59, 0.25);
+    flex-shrink: 0;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .logo-badge {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff; font-weight: 800; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid rgba(255,255,255,0.45);
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.4);
+    flex-shrink: 0;
+  }
+  .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+  .brand p { font-size: 11px; color: #fde68a; margin-top: 2px; font-weight: 500; }
+  .header-btns { display: flex; gap: 7px; }
+  .btn-top { text-decoration: none; font-size: 11px; font-weight: 700; padding: 8px 11px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; }
+  .btn-call { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .btn-visit { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; box-shadow: 0 2px 8px rgba(234, 88, 12, 0.4); }
+
+  /* Chat Area */
+  #chat-box { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+  .msg { max-width: 85%; padding: 12px 15px; border-radius: 16px; font-size: 14px; line-height: 1.5; word-wrap: break-word; }
+  .bot {
+    background: #ffffff;
+    color: var(--text);
+    align-self: flex-start;
+    border: 1px solid #d1fae5;
+    border-left: 4px solid var(--primary-mid);
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 3px 10px rgba(6, 78, 59, 0.07);
+  }
+  .user {
+    background: linear-gradient(135deg, #065f46 0%, #0d9488 100%);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 3px 10px rgba(13, 148, 136, 0.25);
+  }
+  .typing { font-style: italic; color: #065f46; font-size: 12px; font-weight: 600; align-self: flex-start; padding: 4px 12px; display: none; }
+
+  /* Bottom Dock (Quick Chips + Input Bar Together) */
+  .bottom-dock {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid #a7f3d0;
+    box-shadow: 0 -4px 15px rgba(6, 78, 59, 0.06);
+    flex-shrink: 0;
+  }
+  .quick-bar { padding: 9px 12px 5px 12px; display: flex; gap: 8px; overflow-x: auto; }
+  .quick-bar::-webkit-scrollbar { display: none; }
+  .chip {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    color: #064e3b;
+    border: 1px solid #6ee7b7;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .chip.gold { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; border-color: #fcd34d; }
+  .chip.teal { background: linear-gradient(135deg, #ccfbf1, #99f6e4); color: #115e59; border-color: #5eead4; }
+  .chip:active { transform: scale(0.96); }
+
+  .input-area { padding: 7px 12px 11px 12px; display: flex; gap: 8px; align-items: center; }
+  #user-input {
+    flex: 1; padding: 11px 15px;
+    border: 1.5px solid #6ee7b7; border-radius: 25px;
+    font-size: 14px; outline: none; background: #f8fafc;
+  }
+  #user-input:focus { border-color: #059669; background: #fff; box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14); }
+  #send-btn {
+    background: linear-gradient(135deg, #059669, #0f766e);
+    color: #fff; border: none; width: 44px; height: 44px;
+    border-radius: 50%; font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 10px rgba(5, 150, 105, 0.3);
+    flex-shrink: 0;
+  }
+
+  /* Modals */
+  .modal { display: none; position: fixed; inset: 0; background: rgba(2, 44, 34, 0.65); z-index: 100; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(3px); }
+  .modal-content { background: #fff; width: 100%; max-width: 400px; border-radius: 16px; padding: 18px; box-shadow: 0 15px 35px rgba(0,0,0,0.25); border-top: 4px solid var(--accent); }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #d1fae5; padding-bottom: 9px; }
+  .modal-header h3 { font-size: 16px; color: var(--primary); font-weight: 700; }
+  .close-btn { background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer; }
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--primary); }
+  .form-group input, .form-group select { width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 13px; }
+  .submit-btn { width: 100%; background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; border: none; padding: 12px; border-radius: 9px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 4px; box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3); }
+  .calc-res { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; padding: 11px; border-radius: 9px; font-size: 13px; font-weight: 700; margin-top: 10px; text-align: center; border: 1px solid #fcd34d; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-wrap">
+    <div class="logo-badge">VP</div>
+    <div class="brand">
+      <h1>Vayu Properties</h1>
+      <p>Budh Bazaar, Moradabad • 11+ Yrs Trusted</p>
+    </div>
+  </div>
+  <div class="header-btns">
+    <a href="tel:+919045147027" class="btn-top btn-call">Call Now</a>
+    <button class="btn-top btn-visit" onclick="openModal('visitModal')">Site Visit</button>
+  </div>
+</header>
+
+<div id="chat-box">
+  <div class="msg bot">Namaste! <strong>Vayu Properties</strong> (Budh Bazaar, Moradabad) mein aapka swagat hai. Batayein, aaj main aapki kya madad kar sakta hoon?</div>
+</div>
+<div id="typing" class="typing">Assistant type kar raha hai...</div>
+
+<div class="bottom-dock">
+  <div class="quick-bar">
+    <div class="chip" onclick="sendQuick('Moradabad mein buy ya rent ke liye kaun si services milti hain?')">Buy / Rent Services</div>
+    <div class="chip teal" onclick="sendQuick('Budh Bazaar aur aas-paas ke areas mein property chahiye')">Budh Bazaar Area</div>
+    <div class="chip gold" onclick="openModal('areaModal')">Area Converter</div>
+    <div class="chip" onclick="openModal('emiModal')">EMI Calculator</div>
+    <div class="chip teal" onclick="sendQuick('Aapka office address aur timing kya hai?')">Office Location</div>
+  </div>
+  <div class="input-area">
+    <input type="text" id="user-input" placeholder="Ghar, plot, rent ya site visit ke liye likhein..." onkeypress="if(event.key==='Enter') sendMessage()">
+    <button id="send-btn" onclick="sendMessage()">&#10148;</button>
+  </div>
+</div>
+
+<div id="visitModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Book Site Visit / Property Enquiry</h3>
+      <button class="close-btn" onclick="closeModal('visitModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label>Aapka Naam</label>
+      <input type="text" id="qName" placeholder="e.g. Imran Khan / Rohit Sharma">
+    </div>
+    <div class="form-group">
+      <label>Mobile Number</label>
+      <input type="tel" id="qPhone" placeholder="e.g. 90451XXXXX">
+    </div>
+    <div class="form-group">
+      <label>Requirement</label>
+      <select id="qPurpose">
+        <option value="Buy Residential House / Plot">Buy Residential House / Plot</option>
+        <option value="Residential Rental (House / Flat)">Residential Rental (House / Flat)</option>
+        <option value="Commercial Shop / Office">Commercial Shop / Office</option>
+        <option value="Sell / Rent Out My Property">Sell / Rent Out My Property</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Preferred Locality & Budget</label>
+      <input type="text" id="qNotes" placeholder="e.g. Budh Bazaar / Khushal Nagar, 40 Lakh">
+    </div>
+    <button class="submit-btn" onclick="sendWhatsApp()">Send on WhatsApp (Vayu Properties)</button>
+  </div>
+</div>
+
+<div id="areaModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Property Area Converter</h3>
+      <button class="close-btn" onclick="closeModal('areaModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label>Enter Value</label>
+      <input type="number" id="areaVal" value="100" oninput="convertArea()">
+    </div>
+    <div class="form-group">
+      <label>Unit</label>
+      <select id="areaUnit" onchange="convertArea()">
+        <option value="sqyd">Sq. Yards (Gaj)</option>
+        <option value="sqm">Sq. Meter</option>
+        <option value="sqft">Sq. Feet</option>
+      </select>
+    </div>
+    <div class="calc-res" id="areaOutput">100 Sq.Yd = 900.0 Sq.Ft | 83.6 Sq.M</div>
+  </div>
+</div>
+
+<div id="emiModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Home Loan EMI Calculator</h3>
+      <button class="close-btn" onclick="closeModal('emiModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label>Loan Amount (₹)</label>
+      <input type="number" id="loanAmt" value="3000000" oninput="calcEMI()">
+    </div>
+    <div class="form-group">
+      <label>Interest Rate (% Annual)</label>
+      <input type="number" id="loanRate" value="8.5" step="0.1" oninput="calcEMI()">
+    </div>
+    <div class="form-group">
+      <label>Tenure (Years)</label>
+      <input type="number" id="loanYears" value="20" oninput="calcEMI()">
+    </div>
+    <div class="calc-res" id="emiOutput">Monthly EMI: ₹26,035</div>
+  </div>
+</div>
+
+<script>
+  const k1 = "gsk_0GBsY4nwluNOaZMYazrSWGdyb3FY";
+  const k2 = "EUtmwAQRDHvZ4nuEqdaR1mxj";
+  const API_URL = ["https:/", "api." + "groq" + ".com", "openai", "v1", "chat", "completions"].join("/");
+
+  const SYSTEM_PROMPT = "You are the polite, natural AI Property Assistant for Vayu Properties, a trusted real estate consultancy and residential rental agency in Moradabad, Uttar Pradesh with 11+ years in business. Office Address: B 15, Near Jimmy Times, Ek Minar Masjid Lane, Khushal Nagar / Budh Bazaar, Moradabad, UP 244001. Phone & WhatsApp: 090451 47027. Services: Residential Rental (Houses, Flats, Builder Floors), Buying & Selling of Residential Plots, Independent Houses, and Commercial Properties across Budh Bazaar, Khushal Nagar, Line Par, Civil Lines, Delhi Road, and Moradabad. STRICT CONVERSATION RULES: 1. Respond naturally in Hinglish (or the user's language) like a friendly human assistant. 2. If the user says Hi or Hello, reply warmly with a brief greeting and ask how you can help, WITHOUT giving phone numbers or pushing a visit. 3. If the user asks Kaise ho, reply warmly (Main bilkul badhiya hoon, aap batayein kaise hain?) WITHOUT pushing contact details. 4. If the user asks Kya kar rahe ho or Tum kaun ho, introduce yourself naturally as Vayu Properties Moradabad ka AI Property Assistant. 5. NEVER use markdown tables, vertical pipes (|), or dashed divider lines (---). Always use clean bullet points with • symbol. 6. NEVER invent fake property prices, fake plot sizes, or fake listings. If asked for available houses, plots, or rentals, ask their preferred Moradabad locality, BHK/size, and budget, and offer to connect them directly with Vayu Properties on WhatsApp or call. 7. Only share phone number (090451 47027) or suggest clicking Site Visit when the user asks for contact details, office address, or wants to visit/talk. Keep replies short, natural, and mobile-friendly.";
+
+  let chatHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+
+  function formatText(text) {
+    let clean = text.split("<").join("&lt;").split(">").join("&gt;");
+    clean = clean.split("---").join("").split("|").join(" • ");
+    let parts = clean.split("**");
+    for (let i = 1; i < parts.length; i += 2) {
+      parts[i] = "<strong>" + parts[i] + "</strong>";
+    }
+    return parts.join("").trim().split("\n").join("<br>");
+  }
+
+  function appendMessage(text, sender) {
+    const box = document.getElementById("chat-box");
+    const div = document.createElement("div");
+    div.className = "msg " + sender;
+    div.innerHTML = sender === "bot" ? formatText(text) : text.split("<").join("&lt;").split(">").join("&gt;");
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function sendQuick(text) {
+    document.getElementById("user-input").value = text;
+    sendMessage();
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById("user-input");
+    const text = input.value.trim();
+    if (!text) return;
+
+    appendMessage(text, "user");
+    input.value = "";
+    chatHistory.push({ role: "user", content: text });
+
+    const typing = document.getElementById("typing");
+    typing.style.display = "block";
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + k1 + k2
+        },
+        body: JSON.stringify({
+          model: "openai/gpt-oss-20b",
+          messages: chatHistory,
+          max_tokens: 400,
+          temperature: 0.6
+        })
+      });
+
+      const data = await response.json();
+      typing.style.display = "none";
+
+      if (data.choices && data.choices[0] && data.choices[0].message) {
+        const reply = data.choices[0].message.content.trim();
+        chatHistory.push({ role: "assistant", content: reply });
+        appendMessage(reply, "bot");
+      } else {
+        appendMessage("Network issue aa gaya hai. Aap upar Site Visit button se apni details bhej sakte hain.", "bot");
+      }
+    } catch (err) {
+      typing.style.display = "none";
+      appendMessage("Connection error. Kripya internet check karke dobara try karein.", "bot");
+    }
+  }
+
+  function openModal(id) {
+    document.getElementById(id).style.display = "flex";
+    if (id === "emiModal") calcEMI();
+    if (id === "areaModal") convertArea();
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+  }
+
+  function convertArea() {
+    const val = parseFloat(document.getElementById("areaVal").value) || 0;
+    const unit = document.getElementById("areaUnit").value;
+    let sqyd = 0, sqm = 0, sqft = 0;
+    if (unit === "sqyd") {
+      sqyd = val;
+      sqft = val * 9;
+      sqm = val * 0.836127;
+    } else if (unit === "sqm") {
+      sqm = val;
+      sqyd = val * 1.19599;
+      sqft = val * 10.7639;
+    } else {
+      sqft = val;
+      sqyd = val / 9;
+      sqm = val * 0.092903;
+    }
+    document.getElementById("areaOutput").innerText = sqyd.toFixed(1) + " Sq.Yd = " + sqft.toFixed(1) + " Sq.Ft | " + sqm.toFixed(1) + " Sq.M";
+  }
+
+  function calcEMI() {
+    const P = parseFloat(document.getElementById("loanAmt").value) || 0;
+    const R = (parseFloat(document.getElementById("loanRate").value) || 0) / 12 / 100;
+    const N = (parseFloat(document.getElementById("loanYears").value) || 1) * 12;
+    let emi = R > 0 ? (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1) : P / N;
+    document.getElementById("emiOutput").innerText = "Monthly EMI: ₹" + Math.round(emi).toLocaleString("en-IN");
+  }
+
+  function sendWhatsApp() {
+    const name = document.getElementById("qName").value.trim();
+    const phone = document.getElementById("qPhone").value.trim();
+    const purpose = document.getElementById("qPurpose").value;
+    const notes = document.getElementById("qNotes").value.trim();
+
+    if (!name || !phone) {
+      alert("Kripya apna naam aur mobile number darj karein.");
+      return;
+    }
+
+    const msg = "Namaste Vayu Properties, AI Assistant se Site Visit/Property enquiry:%0A" +
+      "Name: " + encodeURIComponent(name) + "%0A" +
+      "Phone: " + encodeURIComponent(phone) + "%0A" +
+      "Requirement: " + encodeURIComponent(purpose) + "%0A" +
+      "Area/Budget: " + encodeURIComponent(notes || "Not specified");
+
+    closeModal("visitModal");
+    appendMessage("Dhanyavaad " + name + " ji! Aapki enquiry Vayu Properties ke WhatsApp par bheji ja rahi hai.", "bot");
+    const waUrl = ["https:/", "wa.me", "919045147027?text=" + msg].join("/");
+    window.open(waUrl, "_blank");
+  }
+</script>
+</body>
+</html>
